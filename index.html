@@ -3,42 +3,833 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Banana</title>
+  <title>BANANA® — Engenharia & Design de Origem Tropical</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #FCFBF7;
+      --surface: #F5F2E6;
+      --surface-hover: #EFEAD6;
+      --accent: #F4D03F;
+      --accent-dark: #D4AC0D;
+      --text: #141413;
+      --text-muted: #5C5B55;
+      --border: #E5E0CE;
+      --radius: 12px;
+      --max-w: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     html {
       scroll-behavior: smooth;
     }
+
     body {
-      background-color: #FFF9C4;
-      color: #111111;
-      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    section {
-      min-height: 100dvh;
+
+    h1, h2, h3, .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Cabeçalho & Menu */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 251, 247, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.1rem 1.5rem;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
     }
-    h1, h2 {
-      font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive, sans-serif;
-      font-size: 23vw;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
       font-weight: 700;
-      line-height: 1;
-      text-align: center;
-      user-select: none;
+      font-size: 1.25rem;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border: 2px solid var(--text);
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(-35deg);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--text);
+      color: var(--bg) !important;
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #2C2C2A;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.65rem;
+      font-size: 1.2rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Sistema de Páginas (SPA minimalista) */
+    .page {
+      display: none;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 6rem;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Hero / Início */
+    .hero {
+      padding: 3rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.75rem);
+      line-height: 1.05;
+      max-width: 16ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(transparent 58%, var(--accent) 58%);
+      padding: 0 0.15em;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--text);
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: #2D2D2B;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      padding-top: 3.5rem;
+    }
+
+    .metric-item h3 {
+      font-size: 2.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-item p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Cabeçalho interno das páginas */
+    .page-header {
+      margin-bottom: 3.5rem;
+      max-width: 65ch;
+    }
+
+    .page-header h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Sobre */
+    .manifesto-box {
+      background: var(--text);
+      color: var(--bg);
+      padding: 3rem;
+      border-radius: var(--radius);
+      margin-bottom: 3rem;
+    }
+
+    .manifesto-box h3 {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .manifesto-box p {
+      color: #D6D5CE;
+      max-width: 65ch;
+      font-size: 1.05rem;
+    }
+
+    /* Cases de Sucesso */
+    .case-stat {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text);
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Contato */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-info-list li strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.25rem;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent-dark);
+      border-color: transparent;
+    }
+
+    .form-feedback {
+      display: none;
+      padding: 1rem;
+      border-radius: 8px;
+      background: var(--accent);
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.1rem;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <section>
-    <h1>Banana</h1>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="nav-container">
+      <a class="brand" onclick="navigate('inicio')">
+        <span class="brand-dot"></span>
+        BANANA®
+      </a>
+      <button class="menu-toggle" aria-label="Abrir menu" onclick="toggleMenu()">☰</button>
+      <nav id="main-nav">
+        <ul>
+          <li><a onclick="navigate('inicio')" data-link="inicio" class="active">Início</a></li>
+          <li><a onclick="navigate('sobre')" data-link="sobre">Sobre</a></li>
+          <li><a onclick="navigate('produtos')" data-link="produtos">Produtos</a></li>
+          <li><a onclick="navigate('cases')" data-link="cases">Cases de Sucesso</a></li>
+          <li><a onclick="navigate('contato')" data-link="contato" class="nav-cta">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PÁGINA: INÍCIO -->
+  <main id="inicio" class="page active">
+    <section class="hero">
+      <span class="eyebrow">Estúdio & Biotecnologia Botânica</span>
+      <h1>Simplicidade curvada à <span>perfeição</span>.</h1>
+      <p>
+        Desenvolvemos biomateriais, cosméticos sólidos e experiências sensoriais a partir da cadeia integral da banana — zero desperdício, design minimalista e alta performance.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="navigate('produtos')">Explorar Produtos →</button>
+        <button class="btn btn-secondary" onclick="navigate('cases')">Ver Cases de Sucesso</button>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric-item">
+        <h3>100%</h3>
+        <p>Aproveitamento do cacho, da polpa à fibra do pseudocaule.</p>
+      </div>
+      <div class="metric-item">
+        <h3>42 ton</h3>
+        <p>De resíduos agrícolas convertidos em embalagens compostáveis.</p>
+      </div>
+      <div class="metric-item">
+        <h3>18 países</h3>
+        <p>Com operações B2B e distribuição direta de linha autoral.</p>
+      </div>
+      <div class="metric-item">
+        <h3>0%</h3>
+        <p>Plástico petroquímico ou conservantes sintéticos nas fórmulas.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PÁGINA: SOBRE -->
+  <section id="sobre" class="page">
+    <div class="page-header">
+      <span class="eyebrow">Nossa História</span>
+      <h2>Nascemos olhando para o que a indústria descartava.</h2>
+      <p>
+        Fundada em 2021 no Vale do Ribeira (SP), a BANANA® une engenharia de materiais e estética escandinava para transformar a fruta mais democrática do mundo em ícone de inovação sustentável.
+      </p>
+    </div>
+
+    <div class="manifesto-box">
+      <h3>O Manifesto da Casca</h3>
+      <p>
+        A natureza projetou a embalagem perfeita muito antes do design industrial existir: biodegradável, ergonômica, com indicador visual de maturação e zero impacto ambiental. Nosso trabalho é apenas continuar essa engenharia com rigor científico e respeito à terra.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="card-tag">01 · Origem</div>
+          <h3>Agricultura Regenerativa</h3>
+          <p>Trabalhamos diretamente com 64 cooperativas familiares certificadas, garantindo preço justo e manejo agroflorestal sem monocultura.</p>
+        </div>
+        <div class="card-footer"><span>Rastreabilidade em blockchain</span></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-tag">02 · Laboratório</div>
+          <h3>Ciência de Biomateriais</h3>
+          <p>Extraímos nanocelulose das fibras do tronco para criar couros vegetais, papéis técnicos e polímeros hidrossolúveis de alta resistência.</p>
+        </div>
+        <div class="card-footer"><span>3 patentes registradas</span></div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-tag">03 · Estética</div>
+          <h3>Menos Ruído, Mais Essência</h3>
+          <p>Acreditamos que o luxo contemporâneo é silencioso: rótulos limpos, matérias-primas puras e objetos feitos para durar ou voltar à terra.</p>
+        </div>
+        <div class="card-footer"><span>Design premiado IF 2025</span></div>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>ananab</h2>
+
+  <!-- PÁGINA: PRODUTOS -->
+  <section id="produtos" class="page">
+    <div class="page-header">
+      <span class="eyebrow">Catálogo 2026</span>
+      <h2>Linha autoral & soluções industriais.</h2>
+      <p>
+        Formulados em pequenos lotes com extrato de banana-nanica verde, óleo de semente e fibras purificadas.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <div class="card-tag">Skincare Sólido</div>
+          <h3>Sérum em Barra Potássio+</h3>
+          <p>Hidratação concentrada com antioxidantes naturais da casca maturada e manteiga de cupuaçu. Rende até 90 aplicações sem frasco plástico.</p>
+        </div>
+        <div class="card-footer">
+          <span>R$ 118,00</span>
+          <a onclick="navigate('contato')" style="cursor:pointer; text-decoration:underline;">Encomendar</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">Biomaterial B2B</div>
+          <h3>Couro Botânico MusaTex™</h3>
+          <p>Têxtil flexível produzido a partir da fibra do pseudocaule. Impermeável, respirável e 100% compostável em 120 dias.</p>
+        </div>
+        <div class="card-footer">
+          <span>Sob consulta / m²</span>
+          <a onclick="navigate('contato')" style="cursor:pointer; text-decoration:underline;">Solicitar amostra</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">Nutrição Funcional</div>
+          <h3>Amido Resistente Verde</h3>
+          <p>Prebiótico puro obtido por secagem a frio de bananas verdes selecionadas. Sabor neutro para gastronomia e suplementação.</p>
+        </div>
+        <div class="card-footer">
+          <span>R$ 74,00 · 300g</span>
+          <a onclick="navigate('contato')" style="cursor:pointer; text-decoration:underline;">Encomendar</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">Papelaria Técnica</div>
+          <h3>Caderno Fibra Bruta A5</h3>
+          <p>160 páginas de papel não-branqueado feito com 70% de fibra de bananeira e 30% de algodão reciclado. Gramatura 120g/m².</p>
+        </div>
+        <div class="card-footer">
+          <span>R$ 89,00</span>
+          <a onclick="navigate('contato')" style="cursor:pointer; text-decoration:underline;">Encomendar</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">Embalagens</div>
+          <h3>Case Moldado Impact-Zero</h3>
+          <p>Berços protetores sob medida para eletrônicos e cosméticos, substituindo o isopor (EPS) com absorção de impacto superior.</p>
+        </div>
+        <div class="card-footer">
+          <span>Projetos B2B</span>
+          <a onclick="navigate('contato')" style="cursor:pointer; text-decoration:underline;">Cotar lote</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">Casa & Aroma</div>
+          <h3>Vela Cera de Bananeira</h3>
+          <p>Notas secas de folha verde, madeira de cedro e baunilha natural. Pavio trançado de fibra vegetal e queima limpa de 45 horas.</p>
+        </div>
+        <div class="card-footer">
+          <span>R$ 145,00</span>
+          <a onclick="navigate('contato')" style="cursor:pointer; text-decoration:underline;">Encomendar</a>
+        </div>
+      </div>
+    </div>
   </section>
+
+  <!-- PÁGINA: CASES DE SUCESSO -->
+  <section id="cases" class="page">
+    <div class="page-header">
+      <span class="eyebrow">Impacto Comprovado</span>
+      <h2>Parcerias que redefiniram cadeias produtivas.</h2>
+      <p>
+        Como marcas globais substituíram insumos fósseis pelas nossas soluções derivadas da bananicultura.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <span class="case-stat">-68% de pegada de carbono</span>
+          <div class="card-tag">Moda & Acessórios · Milão</div>
+          <h3>Atelier Veloce × MusaTex™</h3>
+          <p>
+            Substituímos integralmente o couro sintético de poliuretano na linha de bolsas urbanas da marca italiana. Foram entregues 14.000 metros lineares de MusaTex™ com acabamento fosco personalizado e certificação de compostabilidade europeia.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span>Entrega: Q3 2025</span>
+          <span>18 ton de CO₂ evitadas</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="case-stat">1,2 milhão de unidades sem isopor</span>
+          <div class="card-tag">Tecnologia & Áudio · São Paulo</div>
+          <h3>Klang Audio Brasil</h3>
+          <p>
+            Desenvolvemos o berço interno de proteção para toda a linha de fones e monitores de estúdio da Klang utilizando polpa prensada de pseudocaule, reduzindo o volume da caixa em 22% e eliminando 100% dos plásticos internos.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span>Entrega: Q1 2026</span>
+          <span>Prêmio Embalagem Sustentável</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="case-stat">+41% na renda dos produtores</span>
+          <div class="card-tag">Impacto Social · Vale do Ribeira</div>
+          <h3>Projeto Cacho Integral</h3>
+          <p>
+            Instalamos 4 unidades móveis de desfibramento direto nas propriedades rurais de Eldorado e Sete Barras, permitindo que agricultores vendam tanto a fruta in natura quanto a fibra beneficiada do tronco que antes apodrecia no solo.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span>64 famílias beneficiadas</span>
+          <span>Operação contínua</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="case-stat">Zero plástico em 85 hotéis</span>
+          <div class="card-tag">Hospitalidade · América Latina</div>
+          <h3>Rede Selva Hotéis</h3>
+          <p>
+            Substituição completa de frascos descartáveis de amenities por mini-barras sólidas de shampoo, condicionador e sabonete de banana verde embaladas em papel semente plantável.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span>3,4 milhões de frascos poupados</span>
+          <span>NPS hóspedes: 94</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA: CONTATO -->
+  <section id="contato" class="page">
+    <div class="page-header">
+      <span class="eyebrow">Fale Conosco</span>
+      <h2>Vamos tirar sua ideia da casca.</h2>
+      <p>
+        Para pedidos corporativos, desenvolvimento de biomateriais sob medida, imprensa ou compras diretas.
+      </p>
+    </div>
+
+    <div class="contact-wrapper">
+      <div>
+        <h3>Escritório & Estúdio</h3>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">
+          Atendemos projetos em todo o Brasil e exportamos amostras técnicas com envio neutro em carbono.
+        </p>
+
+        <ul class="contact-info-list">
+          <li>
+            <strong>E-mail Geral & Comercial</strong>
+            ola@banana.studio
+          </li>
+          <li>
+            <strong>Telefone / WhatsApp</strong>
+            +55 (11) 3042-8890
+          </li>
+          <li>
+            <strong>Estúdio São Paulo</strong>
+            Rua dos Pinheiros, 870 — Conj. 42, Pinheiros · São Paulo, SP
+          </li>
+          <li>
+            <strong>Centro de Beneficiamento</strong>
+            Rod. Régis Bittencourt, km 412 · Vale do Ribeira, SP
+          </li>
+        </ul>
+      </div>
+
+      <form id="contact-form" onsubmit="handleForm(event)">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Ex: Marina Silva" required>
+        </div>
+        <div class="field">
+          <label for="email">E-mail corporativo ou pessoal</label>
+          <input type="email" id="email" placeholder="voce@empresa.com.br" required>
+        </div>
+        <div class="field">
+          <label for="assunto">Assunto</label>
+          <select id="assunto">
+            <option value="produtos">Compra de Produtos Autorais</option>
+            <option value="b2b">Biomateriais & Embalagens B2B</option>
+            <option value="cases">Parcerias & Cases</option>
+            <option value="imprensa">Imprensa & Outros</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" rows="4" placeholder="Conte brevemente sobre o seu projeto ou pedido..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-content: center;">Enviar mensagem</button>
+        <div id="form-feedback" class="form-feedback">
+          Mensagem recebida com sucesso. Nossa equipe responderá em até 1 dia útil.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 BANANA® Biomateriais & Design Ltda. Todos os direitos reservados.</span>
+      <span>Feito com 100% de aproveitamento tropical.</span>
+    </div>
+  </footer>
+
+  <script>
+    function navigate(pageId) {
+      // Esconde todas as páginas
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Mostra a página selecionada
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+
+      // Atualiza estado ativo no menu
+      document.querySelectorAll('nav a').forEach(a => {
+        a.classList.toggle('active', a.dataset.link === pageId);
+      });
+
+      // Fecha menu mobile se estiver aberto
+      document.getElementById('main-nav').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMenu() {
+      document.getElementById('main-nav').classList.toggle('open');
+    }
+
+    function handleForm(event) {
+      event.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+      feedback.style.display = 'block';
+      event.target.reset();
+    }
+  </script>
 </body>
 </html>
